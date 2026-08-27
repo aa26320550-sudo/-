@@ -413,8 +413,8 @@ export default function Home() {
             <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {[
                 { image: "/assets/night-road-field.jpg", title: "야간 도로 안전시설 적용", tag: "ROAD SAFETY" },
-                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병 3W", tag: "SOLAR ROAD STUD" },
-                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "나라장터 등록 제품 3W", tag: "G2B PRODUCT" },
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병", tag: "SOLAR ROAD STUD" },
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "나라장터 등록 제품", tag: "G2B PRODUCT" },
               ].map((item) => (
                 <article key={item.title} className="group relative min-h-72 overflow-hidden bg-slate-900">
                   <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
