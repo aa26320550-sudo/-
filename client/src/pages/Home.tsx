@@ -410,18 +410,14 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {[
                 { image: "/assets/night-road-field.jpg", title: "야간 도로 안전시설 적용", tag: "ROAD SAFETY" },
                 { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병", tag: "SOLAR ROAD STUD" },
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "나라장터 등록 제품", tag: "G2B PRODUCT" },
               ].map((item) => (
-                <article key={item.title} className="group relative aspect-[4/3] overflow-hidden bg-slate-900">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                <article key={item.title} className="group relative min-h-72 overflow-hidden bg-slate-900">
+                  <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071a2a]/90 via-[#071a2a]/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                     <p className="text-[11px] font-bold tracking-[0.18em] text-sky-200">{item.tag}</p>
