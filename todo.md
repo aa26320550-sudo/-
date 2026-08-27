@@ -18,3 +18,5 @@
 - [ ] 데스크톱·모바일 화면과 전화·이메일 링크를 검증한다.
 - [ ] 가비아 DNS 레코드 설정값과 연결 순서를 문서화한다.
 - [ ] 독립 보관용 소스 ZIP과 배포용 정적 파일 ZIP을 만든다.
+Cloudflare deploy test
+Cloudflare deploy test 2
