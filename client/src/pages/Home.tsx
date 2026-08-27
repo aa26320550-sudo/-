@@ -416,7 +416,16 @@ export default function Home() {
                 { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병", tag: "SOLAR ROAD STUD" },
               ].map((item) => (
                 <article key={item.title} className="group relative h-[360px] overflow-hidden bg-slate-900">
-                  <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className={
+                      item.title === "태양광 LED 도로표지병"
+                        ? "absolute inset-0 h-full w-full object-cover object-center scale-[0.92] transition duration-500"
+                        : "absolute inset-0 h-full w-full object-cover object-center transition duration-500"
+                    }
+                    loading="lazy"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071a2a]/90 via-[#071a2a]/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                     <p className="text-[11px] font-bold tracking-[0.18em] text-sky-200">{item.tag}</p>
