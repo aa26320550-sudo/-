@@ -51,6 +51,7 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [activeProductCategory, setActiveProductCategory] = useState<G2BCategory>("전체");
   const [showAllProducts, setShowAllProducts] = useState(false);
+  const [heroSlide, setHeroSlide] = useState(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -60,9 +61,33 @@ export default function Home() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+
+  // 메인 화면 슬라이드: 용접철망은 제외하고 도로안전 제품만 순차 노출
+  const heroProducts = g2bProducts.filter((product) => product.category !== "용접철망");
+  const heroProduct = heroProducts[heroSlide % Math.max(heroProducts.length, 1)];
+
+  useEffect(() => {
+    if (heroProducts.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setHeroSlide((current) => (current + 1) % heroProducts.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [heroProducts.length]);
+
+  const productOrder = ["SJ-3-W", "SJ-3-Y", "SJ-5-W", "SJ-4-W", "SJ-1-130DY", "SJ-1-130DW", "SJ-1-130Y", "SJ-1-130W"];
+  const orderedProducts = [...g2bProducts].sort((a, b) => {
+    if (a.category === "도로표지병" && b.category !== "도로표지병") return -1;
+    if (a.category !== "도로표지병" && b.category === "도로표지병") return 1;
+    if (a.category === "도로표지병" && b.category === "도로표지병") {
+      const ai = productOrder.indexOf(a.model);
+      const bi = productOrder.indexOf(b.model);
+      return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+    }
+    return 0;
+  });
   const filteredProducts = activeProductCategory === "전체"
-    ? g2bProducts
-    : g2bProducts.filter((product) => product.category === activeProductCategory);
+    ? orderedProducts
+    : orderedProducts.filter((product) => product.category === activeProductCategory);
   const visibleProducts = activeProductCategory === "전체" && !showAllProducts
     ? filteredProducts.slice(0, 12)
     : filteredProducts;
@@ -165,15 +190,11 @@ export default function Home() {
             <div className="relative animate-rise-delayed">
               <div className="absolute -left-6 -top-6 hidden h-28 w-28 border-l-2 border-t-2 border-[#315e83]/35 lg:block" />
               <div className="relative overflow-hidden rounded-sm bg-slate-900 shadow-[0_30px_80px_rgba(15,42,67,0.2)]">
-                <img src={assets.hero} alt="서진테크 태양광 LED 도로표지병" className="h-[420px] w-full bg-white object-contain p-6 sm:h-[520px] sm:p-10" />
+                <img src={heroProduct?.image ?? assets.hero} alt={heroProduct ? `${heroProduct.model} ${heroProduct.category}` : "서진테크 도로안전 제품"} className="h-[420px] w-full bg-white object-contain p-6 transition-opacity duration-500 sm:h-[520px] sm:p-10" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c2338]/90 via-[#0c2338]/35 to-transparent p-7 pt-24 text-white">
                   <p className="text-xs font-bold tracking-[0.2em] text-sky-200">SEOJIN TECH PRODUCT</p>
-                  <p className="mt-2 text-xl font-bold">태양광 LED 도로표지병</p>
+                  <p className="mt-2 text-xl font-bold">{heroProduct ? `${heroProduct.model} · ${heroProduct.category}` : "도로안전 제품"}</p>
                 </div>
-              </div>
-              <div className="absolute -bottom-7 -left-5 hidden bg-white px-6 py-5 shadow-xl md:block">
-                <p className="text-xs font-bold tracking-[0.18em] text-slate-400">CORE VALUE</p>
-                <p className="mt-1 text-lg font-bold text-[#153656]">품질 · 안전 · 신뢰</p>
               </div>
             </div>
           </div>
@@ -300,7 +321,9 @@ export default function Home() {
                       <div>
                         <p className="text-xs font-bold tracking-[0.12em] text-slate-400">MARKET REFERENCE</p>
                         <p className="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-[#153656]">
-                          {product.referencePrice.toLocaleString("ko-KR")}원
+                          {product.category === "차선분리대" || product.category === "시선유도봉"
+                            ? "가격상담"
+                            : `${({ "SJ-1-130DW": 25000, "SJ-1-130DY": 25000 } as Record<string, number>)[product.model] ?? product.referencePrice}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"}
                         </p>
                       </div>
                       <span className="rounded-sm bg-[#eef3f6] px-2.5 py-1.5 text-[11px] font-bold text-[#315e83]">기준가</span>
@@ -310,10 +333,6 @@ export default function Home() {
                       <div className="flex items-center justify-between gap-4">
                         <dt className="font-semibold text-slate-500">물품식별번호</dt>
                         <dd className="font-display font-bold tracking-[0.04em] text-[#153656]">{product.identificationNo}</dd>
-                      </div>
-                      <div className="flex items-center justify-between gap-4">
-                        <dt className="font-semibold text-slate-500">물품목록번호</dt>
-                        <dd className="font-medium text-slate-700">{product.listNo}</dd>
                       </div>
                     </dl>
                     <a
@@ -342,9 +361,6 @@ export default function Home() {
               </div>
             )}
 
-            <p className="mt-8 text-sm leading-6 text-slate-400">
-              제품 이미지·규격·물품식별번호: 조달청 나라장터 등록정보 기준 · 제조업체 ‘유한회사 서진테크’ · 최신 확인본 반영
-            </p>
           </div>
         </section>
 
@@ -366,15 +382,6 @@ export default function Home() {
                     야간 시인성과 도로 선형 유도를 고려한 제품으로 공공 현장의 안전한 이동 환경을 지원합니다.
                   </p>
                 </div>
-                <div className="border-l-2 border-sky-300 bg-[#0d2a43]/92 p-6 text-white backdrop-blur-sm sm:min-w-72">
-                  <p className="text-xs font-bold tracking-[0.18em] text-sky-300">LATEST G2B UPDATE</p>
-                  <p className="mt-3 text-2xl font-bold">SJ-3-Y</p>
-                  <p className="mt-1 text-sm text-slate-300">도로표지병 · 2026.07.29 등록</p>
-                  <div className="mt-5 border-t border-white/15 pt-4">
-                    <p className="text-xs font-semibold text-slate-400">물품식별번호</p>
-                    <p className="font-display mt-1 text-xl font-bold tracking-[0.08em]">26384395</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -395,8 +402,8 @@ export default function Home() {
             <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {[
                 { image: "/assets/night-road-field.jpg", title: "야간 도로 안전시설 적용", tag: "ROAD SAFETY" },
-                { image: "/assets/hero-roadstud.jpg", title: "태양광 LED 도로표지병", tag: "SOLAR ROAD STUD" },
-                { image: "/assets/g2b/sj-3-y-26384395.png", title: "나라장터 등록 제품", tag: "G2B PRODUCT" },
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병 3W", tag: "SOLAR ROAD STUD" },
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "나라장터 등록 제품 3W", tag: "G2B PRODUCT" },
               ].map((item) => (
                 <article key={item.title} className="group relative min-h-72 overflow-hidden bg-slate-900">
                   <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
@@ -413,11 +420,10 @@ export default function Home() {
             </div>
 
             <div className="mt-10 overflow-x-auto border-t-2 border-[#153656]">
-              <table className="w-full min-w-[920px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[760px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-[#f0f4f7] text-[#153656]">
                     <th className="px-5 py-4 font-bold">사업명</th>
-                    <th className="px-5 py-4 font-bold">발주처</th>
                     <th className="px-5 py-4 font-bold">품명</th>
                     <th className="px-5 py-4 font-bold">규격</th>
                     <th className="px-5 py-4 text-right font-bold">수량</th>
@@ -428,7 +434,6 @@ export default function Home() {
                   {projects.map((row) => (
                     <tr key={row[0]} className="border-b border-slate-200 transition hover:bg-slate-50">
                       <td className="px-5 py-4 font-semibold text-slate-800">{row[0]}</td>
-                      <td className="px-5 py-4 text-slate-600">{row[1]}</td>
                       <td className="px-5 py-4 text-slate-600">도로표지병</td>
                       <td className="px-5 py-4 font-medium text-slate-700">{row[2]}</td>
                       <td className="px-5 py-4 text-right text-slate-600">{row[3]}</td>
