@@ -62,6 +62,17 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const companyEmail = "sjtk03615@naver.com";
+  const openNaverMail = (subject: string) => {
+    // 기본 메일앱(mailto:)이 설정되지 않은 PC에서도 동작하도록
+    // 회사 메일주소를 클립보드에 복사하고 네이버 메일 쓰기 화면을 연다.
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(companyEmail).catch(() => undefined);
+    }
+    const url = `https://mail.naver.com/v2/new?to=${encodeURIComponent(companyEmail)}&subject=${encodeURIComponent(subject)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   // 메인 화면 슬라이드: 용접철망은 제외하고 도로안전 제품만 순차 노출
   const heroProducts = g2bProducts.filter((product) => product.category !== "용접철망");
   const heroProduct = heroProducts[heroSlide % Math.max(heroProducts.length, 1)];
@@ -456,9 +467,13 @@ export default function Home() {
                   제품 사양, 나라장터 등록정보, 인증 및 납품 상담에 필요한 자료를 한 곳에서 확인할 수 있도록 구성합니다.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a href="mailto:sjtk03615@naver.com?subject=서진테크%20제품%20카탈로그%20요청" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#153656] px-6 py-3.5 font-bold text-white transition hover:bg-[#0e2943]">
+                  <button
+                    type="button"
+                    onClick={() => openNaverMail("서진테크 제품 카탈로그 요청")}
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#153656] px-6 py-3.5 font-bold text-white transition hover:bg-[#0e2943]"
+                  >
                     <Download className="h-4 w-4" /> 카탈로그 요청
-                  </a>
+                  </button>
                   <a href="#products" className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3.5 font-bold text-[#153656] transition hover:border-[#153656]">
                     <FileText className="h-4 w-4" /> 등록제품 보기
                   </a>
@@ -492,9 +507,13 @@ export default function Home() {
                 <a href="tel:061-453-3330" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#153656] px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0e2943]">
                   <Phone className="h-4 w-4" /> 전화 바로걸기
                 </a>
-                <a href="mailto:sjtk03615@naver.com" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#153656]/25 bg-white px-6 py-3.5 font-bold text-[#153656] transition hover:border-[#153656]">
+                <button
+                  type="button"
+                  onClick={() => openNaverMail("서진테크 제품·납품 문의")}
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#153656]/25 bg-white px-6 py-3.5 font-bold text-[#153656] transition hover:border-[#153656]"
+                >
                   <Mail className="h-4 w-4" /> 이메일 보내기
-                </a>
+                </button>
               </div>
             </div>
 
@@ -518,7 +537,7 @@ export default function Home() {
                 </div>
                 <div className="sm:col-span-2">
                   <p className="info-label">이메일</p>
-                  <a href="mailto:sjtk03615@naver.com" className="info-value hover:text-[#315e83]">sjtk03615@naver.com</a>
+                  <button type="button" onClick={() => openNaverMail("서진테크 제품·납품 문의")} className="info-value text-left hover:text-[#315e83]">sjtk03615@naver.com</button>
                 </div>
                 <div className="border-t border-slate-200 pt-7 sm:col-span-2">
                   <p className="info-label flex items-center gap-2"><MapPin className="h-4 w-4" /> 주소</p>
