@@ -36,7 +36,6 @@ const navItems = [
 ] as const;
 
 const projects = [
-  ["남악신도시 남창천 자전거도로 도로표지병 구입", "", "SJ-3-W", "446", ""],
   ["이양면 오류리 구 지방도 아스콘포장공사", "화순군청", "SJ-1-130Y", "98", "2026.04"],
   ["국도 18호선 진도 의신 돈지지구 교차로 개선사업", "전라남도도로관리사업소", "SJ-4-W", "358", "2026.04"],
   ["지방도 838호선 함평 나산 갓길 정비사업", "전라남도도로관리사업소", "SJ-4-W", "102", "2026.04"],
@@ -47,33 +46,12 @@ const projects = [
   ["국도 77호선 완도 정도지구 교차로 개선사업", "전라남도도로관리사업소", "SJ-3-W", "159", "2026.01"],
 ];
 
-const nightGalleryImages = [
-  "/assets/g2b/night-install-01.jpg",
-  "/assets/g2b/night-install-03.jpg",
-  "/assets/g2b/night-install-04.jpg",
-  "/assets/g2b/night-install-05.jpg",
-];
-
-const solarGalleryImages = [
-  "/assets/g2b/solar-install-01.jpg",
-  "/assets/g2b/solar-install-02.jpg",
-  "/assets/g2b/solar-install-03.jpg",
-  "/assets/g2b/solar-install-04.jpg",
-  "/assets/g2b/solar-install-05.jpg",
-  "/assets/g2b/solar-install-06.jpg",
-  "/assets/g2b/solar-install-07.jpg",
-];
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeProductCategory, setActiveProductCategory] = useState<G2BCategory>("전체");
   const [showAllProducts, setShowAllProducts] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
-  const [nightGalleryOpen, setNightGalleryOpen] = useState(false);
-  const [nightGalleryIndex, setNightGalleryIndex] = useState(0);
-  const [solarGalleryOpen, setSolarGalleryOpen] = useState(false);
-  const [solarGalleryIndex, setSolarGalleryIndex] = useState(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -82,62 +60,17 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!nightGalleryOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setNightGalleryOpen(false);
-      if (event.key === "ArrowLeft") {
-        setNightGalleryIndex((current) => (current - 1 + nightGalleryImages.length) % nightGalleryImages.length);
-      }
-      if (event.key === "ArrowRight") {
-        setNightGalleryIndex((current) => (current + 1) % nightGalleryImages.length);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [nightGalleryOpen]);
-
-  useEffect(() => {
-    if (!solarGalleryOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSolarGalleryOpen(false);
-      if (event.key === "ArrowLeft") {
-        setSolarGalleryIndex((current) => (current - 1 + solarGalleryImages.length) % solarGalleryImages.length);
-      }
-      if (event.key === "ArrowRight") {
-        setSolarGalleryIndex((current) => (current + 1) % solarGalleryImages.length);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [solarGalleryOpen]);
-
   const closeMenu = () => setMenuOpen(false);
 
   const companyEmail = "sjtk03615@naver.com";
   const openNaverMail = (subject: string) => {
-    // 수신 회사주소가 확실히 보이도록 먼저 안내하고 주소를 복사한다.
+    // 기본 메일앱(mailto:)이 설정되지 않은 PC에서도 동작하도록
+    // 회사 메일주소를 클립보드에 복사하고 네이버 메일 쓰기 화면을 연다.
     if (navigator.clipboard) {
       navigator.clipboard.writeText(companyEmail).catch(() => undefined);
     }
-    window.alert(`받는 사람(서진테크)\n${companyEmail}\n\n회사 이메일 주소를 복사했습니다. 네이버 메일의 '받는 사람'에 붙여넣어 주세요.`);
-    window.open("https://mail.naver.com/v2/new", "_blank", "noopener,noreferrer");
+    const url = `https://mail.naver.com/v2/new?to=${encodeURIComponent(companyEmail)}&subject=${encodeURIComponent(subject)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   // 메인 화면 슬라이드: 용접철망은 제외하고 도로안전 제품만 순차 노출
@@ -380,11 +313,7 @@ export default function Home() {
                     <img
                       src={product.image}
                       alt={`${product.category} ${product.model} 나라장터 등록 제품`}
-                      className={
-                        product.model === "SJ-3-W"
-                          ? "h-full w-full scale-[1.18] object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.22]"
-                          : "h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.045]"
-                      }
+                      className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.045]"
                       loading="lazy"
                     />
                     <span className="absolute left-4 top-4 bg-[#153656] px-3 py-1.5 text-xs font-bold tracking-[0.08em] text-white">{product.category}</span>
@@ -481,70 +410,24 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
               {[
                 { image: "/assets/night-road-field.jpg", title: "야간 도로 안전시설 적용", tag: "ROAD SAFETY" },
                 { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "태양광 LED 도로표지병", tag: "SOLAR ROAD STUD" },
-              ].map((item) => {
-                const isNightGallery = item.title === "야간 도로 안전시설 적용";
-                const isSolarGallery = item.title === "태양광 LED 도로표지병";
-                const isClickableGallery = isNightGallery || isSolarGallery;
-
-                const openGallery = () => {
-                  if (isNightGallery) {
-                    setNightGalleryIndex(0);
-                    setNightGalleryOpen(true);
-                  }
-                  if (isSolarGallery) {
-                    setSolarGalleryIndex(0);
-                    setSolarGalleryOpen(true);
-                  }
-                };
-
-                return (
-                  <article
-                    key={item.title}
-                    onClick={isClickableGallery ? openGallery : undefined}
-                    onKeyDown={(event) => {
-                      if (isClickableGallery && (event.key === "Enter" || event.key === " ")) {
-                        event.preventDefault();
-                        openGallery();
-                      }
-                    }}
-                    role={isClickableGallery ? "button" : undefined}
-                    tabIndex={isClickableGallery ? 0 : undefined}
-                    aria-label={
-                      isNightGallery
-                        ? "야간 도로 안전시설 적용 시공사진 갤러리 열기"
-                        : isSolarGallery
-                          ? "태양광 LED 도로표지병 시공제품 갤러리 열기"
-                          : undefined
-                    }
-                    className={`group relative h-[360px] overflow-hidden bg-slate-900 ${
-                      isClickableGallery ? "cursor-pointer focus:outline-none focus:ring-4 focus:ring-sky-300/50" : ""
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className={
-                        item.title === "태양광 LED 도로표지병"
-                          ? "absolute inset-0 h-full w-full object-cover object-center scale-[0.92] transition duration-500"
-                          : "absolute inset-0 h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
-                      }
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071a2a]/90 via-[#071a2a]/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                      <p className="text-[11px] font-bold tracking-[0.18em] text-sky-200">{item.tag}</p>
-                      <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
-                      <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-200">
-                        <Camera className="h-4 w-4" /> 시공·제품 갤러리
-                      </div>
+                { image: "/assets/g2b/sj-3-w-25835711.jpg", title: "나라장터 등록 제품", tag: "G2B PRODUCT" },
+              ].map((item) => (
+                <article key={item.title} className="group relative min-h-72 overflow-hidden bg-slate-900">
+                  <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071a2a]/90 via-[#071a2a]/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <p className="text-[11px] font-bold tracking-[0.18em] text-sky-200">{item.tag}</p>
+                    <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
+                    <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-200">
+                      <Camera className="h-4 w-4" /> 시공·제품 갤러리
                     </div>
-                  </article>
-                );
-              })}
+                  </div>
+                </article>
+              ))}
             </div>
 
             <div className="mt-10 overflow-x-auto border-t-2 border-[#153656]">
@@ -665,175 +548,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      {nightGalleryOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
-          onClick={() => setNightGalleryOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="야간 도로 안전시설 적용 시공사진"
-        >
-          <div
-            className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-[#081e30] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 text-white">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-sky-300">ROAD SAFETY GALLERY</p>
-                <h3 className="mt-1 text-lg font-bold sm:text-xl">야간 도로 안전시설 적용</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setNightGalleryOpen(false)}
-                className="rounded-full border border-white/15 p-2 text-white transition hover:bg-white/10"
-                aria-label="갤러리 닫기"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
-
-            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black">
-              <img
-                src={nightGalleryImages[nightGalleryIndex]}
-                alt={`야간 도로 안전시설 시공사진 ${nightGalleryIndex + 1}`}
-                className="max-h-[68vh] w-full object-contain"
-              />
-
-              <button
-                type="button"
-                onClick={() =>
-                  setNightGalleryIndex((current) => (current - 1 + nightGalleryImages.length) % nightGalleryImages.length)
-                }
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-3 font-bold text-white transition hover:bg-black/80"
-                aria-label="이전 사진"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setNightGalleryIndex((current) => (current + 1) % nightGalleryImages.length)
-                }
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-3 font-bold text-white transition hover:bg-black/80"
-                aria-label="다음 사진"
-              >
-                ›
-              </button>
-
-              <div className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">
-                {nightGalleryIndex + 1} / {nightGalleryImages.length}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-5 gap-2 bg-[#0d2a43] p-3 sm:p-4">
-              {nightGalleryImages.map((image, index) => (
-                <button
-                  key={image}
-                  type="button"
-                  onClick={() => setNightGalleryIndex(index)}
-                  className={`overflow-hidden rounded border-2 transition ${
-                    index === nightGalleryIndex ? "border-sky-300" : "border-transparent opacity-65 hover:opacity-100"
-                  }`}
-                  aria-label={`시공사진 ${index + 1} 보기`}
-                >
-                  <img
-                    src={image}
-                    alt=""
-                    className="h-16 w-full object-cover sm:h-20"
-                    loading="lazy"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {solarGalleryOpen && (
-        <div
-          className="fixed inset-0 z-[101] flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
-          onClick={() => setSolarGalleryOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="태양광 LED 도로표지병 시공제품 갤러리"
-        >
-          <div
-            className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-[#081e30] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 text-white">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-sky-300">SOLAR ROAD STUD GALLERY</p>
-                <h3 className="mt-1 text-lg font-bold sm:text-xl">태양광 LED 도로표지병 시공제품 갤러리</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSolarGalleryOpen(false)}
-                className="rounded-full border border-white/15 p-2 text-white transition hover:bg-white/10"
-                aria-label="갤러리 닫기"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
-
-            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black">
-              <img
-                src={solarGalleryImages[solarGalleryIndex]}
-                alt={`태양광 LED 도로표지병 시공사진 ${solarGalleryIndex + 1}`}
-                className="max-h-[68vh] w-full object-contain"
-              />
-
-              <button
-                type="button"
-                onClick={() =>
-                  setSolarGalleryIndex((current) => (current - 1 + solarGalleryImages.length) % solarGalleryImages.length)
-                }
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-3 font-bold text-white transition hover:bg-black/80"
-                aria-label="이전 사진"
-              >
-                ‹
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setSolarGalleryIndex((current) => (current + 1) % solarGalleryImages.length)
-                }
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-4 py-3 font-bold text-white transition hover:bg-black/80"
-                aria-label="다음 사진"
-              >
-                ›
-              </button>
-
-              <div className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white">
-                {solarGalleryIndex + 1} / {solarGalleryImages.length}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2 bg-[#0d2a43] p-3 sm:grid-cols-7 sm:p-4">
-              {solarGalleryImages.map((image, index) => (
-                <button
-                  key={image}
-                  type="button"
-                  onClick={() => setSolarGalleryIndex(index)}
-                  className={`overflow-hidden rounded border-2 transition ${
-                    index === solarGalleryIndex ? "border-sky-300" : "border-transparent opacity-65 hover:opacity-100"
-                  }`}
-                  aria-label={`태양광 LED 도로표지병 시공사진 ${index + 1} 보기`}
-                >
-                  <img
-                    src={image}
-                    alt=""
-                    className="h-16 w-full object-cover sm:h-20"
-                    loading="lazy"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       <footer className="bg-[#081e30] py-10 text-slate-300">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between lg:px-8">
