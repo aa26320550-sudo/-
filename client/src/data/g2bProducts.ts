@@ -66,7 +66,7 @@ export const g2bProducts: G2BProduct[] = [
   {
     category: "도로표지병",
     model: "SJ-1-130W",
-    specification: "130×110×30mm · 백색 · 단면 · 재귀형",
+    specification: "130×110×30mm · 백색 · 단면 · 반사형",
     identificationNo: "25958887",
     listNo: "46161585-25958887",
     registeredAt: "2025.09.01",
