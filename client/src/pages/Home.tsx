@@ -47,10 +47,10 @@ const projects = [
 ];
 
 const nightGalleryImages = [
-  "/assets/gallery/night-install-01.jpg",
-  "/assets/gallery/night-install-03.jpg",
-  "/assets/gallery/night-install-04.jpg",
-  "/assets/gallery/night-install-05.jpg",
+  "/assets/g2b/night-install-01.jpg",
+  "/assets/g2b/night-install-03.jpg",
+  "/assets/g2b/night-install-04.jpg",
+  "/assets/g2b/night-install-05.jpg",
 ];
 
 export default function Home() {
