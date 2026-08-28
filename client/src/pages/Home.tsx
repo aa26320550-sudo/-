@@ -312,7 +312,11 @@ export default function Home() {
                     <img
                       src={product.image}
                       alt={`${product.category} ${product.model} 나라장터 등록 제품`}
-                      className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.045]"
+                      className={
+                        product.model === "SJ-3-W"
+                          ? "h-full w-full scale-[1.18] object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.22]"
+                          : "h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,42,67,0.12)] transition duration-300 group-hover:scale-[1.045]"
+                      }
                       loading="lazy"
                     />
                     <span className="absolute left-4 top-4 bg-[#153656] px-3 py-1.5 text-xs font-bold tracking-[0.08em] text-white">{product.category}</span>
