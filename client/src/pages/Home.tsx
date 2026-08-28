@@ -64,13 +64,12 @@ export default function Home() {
 
   const companyEmail = "sjtk03615@naver.com";
   const openNaverMail = (subject: string) => {
-    // 기본 메일앱(mailto:)이 설정되지 않은 PC에서도 동작하도록
-    // 회사 메일주소를 클립보드에 복사하고 네이버 메일 쓰기 화면을 연다.
+    // 수신 회사주소가 확실히 보이도록 먼저 안내하고 주소를 복사한다.
     if (navigator.clipboard) {
       navigator.clipboard.writeText(companyEmail).catch(() => undefined);
     }
-    const url = `https://mail.naver.com/v2/new?to=${encodeURIComponent(companyEmail)}&subject=${encodeURIComponent(subject)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.alert(`받는 사람(서진테크)\n${companyEmail}\n\n회사 이메일 주소를 복사했습니다. 네이버 메일의 '받는 사람'에 붙여넣어 주세요.`);
+    window.open("https://mail.naver.com/v2/new", "_blank", "noopener,noreferrer");
   };
 
   // 메인 화면 슬라이드: 용접철망은 제외하고 도로안전 제품만 순차 노출
