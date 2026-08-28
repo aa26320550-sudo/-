@@ -48,7 +48,6 @@ const projects = [
 
 const nightGalleryImages = [
   "/assets/gallery/night-install-01.jpg",
-  "/assets/gallery/night-install-02.jpg",
   "/assets/gallery/night-install-03.jpg",
   "/assets/gallery/night-install-04.jpg",
   "/assets/gallery/night-install-05.jpg",
